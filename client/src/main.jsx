@@ -230,7 +230,6 @@ function App() {
         </motion.div>
       </section>
 
-      <section className="ticker"><div className="ticker-track"><span>THINK</span><Sparkles/><span>PLAN</span><Sparkles/><span>ACT</span><Sparkles/><span>VERIFY</span><Sparkles/><span>THINK</span><Sparkles/><span>PLAN</span><Sparkles/><span>ACT</span><Sparkles/><span>VERIFY</span><Sparkles/><span>THINK</span><Sparkles/><span>PLAN</span><Sparkles/><span>ACT</span><Sparkles/><span>VERIFY</span><Sparkles/></div></section>
 
       <section className="section-container section-block" id="capabilities">
         <motion.div className="section-heading" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
