@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, ArrowRight, Check, ChevronDown, Circle, Command, Cpu, Globe, Layers3, LockKeyhole, Menu, Play, Sparkles, Workflow, Zap, BrainCircuit, ShieldCheck, Clock3, X, Target, Brain, Eye, Users, RefreshCw, Wrench, TrendingUp, Shield } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Check, ChevronDown, Circle, Command, Cpu, Globe, Layers3, LockKeyhole, Menu, Play, Sparkles, Workflow, Zap, BrainCircuit, ShieldCheck, Clock3, X, Target, Brain, Eye, Users, RefreshCw, Wrench, TrendingUp, Shield, Search, Code2, BarChart3, Palette, FileText, CheckCircle2, Lightbulb, Route, Bot } from 'lucide-react';
 import './style.css';
 
 const features = [
@@ -24,11 +24,27 @@ const pillars = [
   { n: '05', title: 'Transparent Autonomy', desc: 'Users see the plan, actions, progress, and results.' },
 ];
 
+const agents = [
+  { icon: Search, name: 'Research Agent', desc: 'Finds information' },
+  { icon: Code2, name: 'Coding Agent', desc: 'Writes and executes code' },
+  { icon: BarChart3, name: 'Data Agent', desc: 'Analyzes datasets' },
+  { icon: Palette, name: 'Creative Agent', desc: 'Creates visual content' },
+  { icon: FileText, name: 'Document Agent', desc: 'Creates documents' },
+  { icon: CheckCircle2, name: 'Review Agent', desc: 'Checks output quality' },
+];
+
+const philosophy = [
+  { icon: Lightbulb, title: 'Think independently', desc: 'Understand user objectives.' },
+  { icon: Route, title: 'Plan intelligently', desc: 'Choose the best execution strategy.' },
+  { icon: Zap, title: 'Execute autonomously', desc: 'Use tools and specialized agents.' },
+  { icon: TrendingUp, title: 'Improve continuously', desc: 'Learn from feedback and evaluations.' },
+];
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [apiStatus, setApiStatus] = useState('connecting');
+  const [apiStatus, setApiStatus] = useState('connecting'); 
   useEffect(() => { fetch('http://localhost:4000/api/status').then(r => r.json()).then(() => setApiStatus('online')).catch(() => setApiStatus('offline')); }, []);
   const submit = async (e) => {
     e.preventDefault();
@@ -81,6 +97,50 @@ function App() {
       <section className="section-container how-section" id="how"><div className="section-heading centered"><div className="eyebrow">OUR STRONGEST DIFFERENTIATORS</div><h2>Five pillars.<br/><span className="gradient-text">One powerful agent.</span></h2></div>
         <div className="steps-grid pillars-grid">{pillars.map((s, i) => <div className="step" key={s.n}><div className="step-top"><span>{s.n}</span>{i < 4 && <div className="step-connector"/>}</div><h3>{s.title}</h3><p>{s.desc}</p></div>)}</div>
         <div className="demo-window"><div className="window-bar"><div className="window-dots"><i/><i/><i/></div><span>boomer workspace</span><span className="window-live"><span className="pulse-dot"/> LIVE</span></div><div className="demo-content"><div className="demo-sidebar"><div className="demo-logo"><img src="/logo/logo.jpeg" alt="Boomer AI" className="brand-icon small"/> boomer</div><div className="side-item active"><Command size={14}/> Mission</div><div className="side-item"><Layers3 size={14}/> Projects</div><div className="side-item"><Clock3 size={14}/> Activity</div><div className="side-item"><LockKeyhole size={14}/> Memory</div></div><div className="demo-main"><div className="demo-title"><div><small>YOUR MISSION</small><h4>Launch a product landing page</h4></div><span className="status-pill"><span className="pulse-dot"/> IN PROGRESS</span></div><div className="progress-row"><span>Execution progress</span><b>68%</b></div><div className="progress-bar"><span/></div><div className="task-list"><div className="task done"><Check size={15}/><span>Research audience and positioning</span><small>Completed</small></div><div className="task done"><Check size={15}/><span>Define page structure</span><small>Completed</small></div><div className="task active-task"><span className="task-spin"/><span>Generate copy and visual direction</span><small>Working</small></div><div className="task queued"><Circle size={15}/><span>Build responsive page</span><small>Queued</small></div></div><div className="agent-log"><Sparkles size={14}/><span><b>Boomer:</b> Positioning is clear. I'm generating the page content, then I'll build and test the responsive layout.</span></div></div></div></div>
+      </section>
+
+      <section className="section-container architecture-section" id="architecture">
+        <div className="section-heading centered"><div className="eyebrow">UNDER THE HOOD</div><h2>Agent<br/><span className="gradient-text">Architecture.</span></h2></div>
+        <div className="arch-diagram">
+          <motion.div className="arch-orchestrator" initial={{opacity:0,scale:.8}} whileInView={{opacity:1,scale:1}} viewport={{once:true}} transition={{duration:.6}}>
+            <div className="arch-icon-wrap orchestrator-icon"><Bot size={28}/></div>
+            <b>Main Orchestrator Agent</b>
+            <small>Understands and distributes the task</small>
+          </motion.div>
+          <motion.div className="arch-arrow" initial={{scaleY:0}} whileInView={{scaleY:1}} viewport={{once:true}} transition={{delay:.3,duration:.4}}/>
+          <div className="arch-agents-grid">
+            {agents.map((a, i) => (
+              <motion.div className="arch-agent-card" key={a.name} initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:.4+i*.1,duration:.4}}>
+                <div className="arch-icon-wrap"><a.icon size={18}/></div>
+                <b>{a.name}</b>
+                <small>{a.desc}</small>
+              </motion.div>
+            ))}
+          </div>
+          <motion.div className="arch-arrow" initial={{scaleY:0}} whileInView={{scaleY:1}} viewport={{once:true}} transition={{delay:.9,duration:.4}}/>
+          <motion.div className="arch-output" initial={{opacity:0,scale:.8}} whileInView={{opacity:1,scale:1}} viewport={{once:true}} transition={{delay:1.1,duration:.5}}>
+            <CheckCircle2 size={22} className="output-check"/>
+            <b>Final Verified Output</b>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="section-container philosophy-section" id="philosophy">
+        <motion.div className="philosophy-panel" initial={{opacity:0,y:40}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.6}}>
+          <div className="philosophy-header">
+            <h3 className="philosophy-title">BOOMER AI</h3>
+            <p className="philosophy-tagline">Think. Decide. Execute. Improve.</p>
+            <small className="philosophy-sub">Our Agentic AI philosophy</small>
+          </div>
+          <div className="philosophy-grid">
+            {philosophy.map((p, i) => (
+              <motion.div className="philosophy-item" key={p.title} initial={{opacity:0,x:i%2===0?-20:20}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{delay:.3+i*.12,duration:.4}}>
+                <div className="philosophy-icon"><p.icon size={20}/></div>
+                <div><b>{p.title}</b><small>{p.desc}</small></div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
       </section>
 
       <section className="section-container principles-section" id="principles"><div className="principles-panel"><div className="principles-copy"><div className="eyebrow">BUILT DIFFERENT, BY DESIGN</div><h2>Trust the process.<br/><span className="gradient-text">See every step.</span></h2><p>Autonomy shouldn't mean a black box. Boomer makes its plans, actions, progress, and checkpoints visible—so you're always in control.</p><a href="#waitlist" className="text-link">Get to know Boomer <ArrowRight size={16}/></a></div><div className="principles-list"><div><span className="principle-icon"><ShieldCheck/></span><div><b>Human control</b><small>Approval checkpoints for consequential actions.</small></div></div><div><span className="principle-icon"><Zap/></span><div><b>Adaptive execution</b><small>Adjusts the plan when reality changes.</small></div></div><div><span className="principle-icon"><Cpu/></span><div><b>Transparent progress</b><small>Know what it's doing and why.</small></div></div></div></div></section>
