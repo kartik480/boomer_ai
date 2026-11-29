@@ -96,24 +96,32 @@ function AnimatedText({ text, className, delay = 0 }) {
   );
 }
 
-function FlowLine({ delay = 0 }) {
+function FlowLine({ delay = 0, id = 'a' }) {
   return (
-    <svg className="flow-line" viewBox="0 0 2 60" width="2" height="60">
-      <motion.line
-        x1="1" y1="0" x2="1" y2="60"
-        stroke="url(#flowGrad)" strokeWidth="2"
-        initial={{ pathLength: 0, opacity: 0 }}
-        whileInView={{ pathLength: 1, opacity: 1 }}
+    <div className="flow-line-wrap">
+      <svg className="flow-line" viewBox="0 0 40 50" width="40" height="50" fill="none">
+        <defs>
+          <linearGradient id={`fg-${id}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ff6a00" />
+            <stop offset="100%" stopColor="#ff6a0033" />
+          </linearGradient>
+        </defs>
+        <motion.path
+          d="M20 0 L20 20 L10 30 M20 20 L30 30 M20 20 L20 50"
+          stroke={`url(#fg-${id})`} strokeWidth="2" strokeLinecap="round"
+          initial={{ pathLength: 0, opacity: 0 }}
+          whileInView={{ pathLength: 1, opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, delay, ease: 'easeInOut' }}
+        />
+      </svg>
+      <motion.div className="flow-dot"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: [0, 1, 1, 0], y: [0, 20, 40, 50] }}
         viewport={{ once: true }}
-        transition={{ duration: 0.8, delay, ease: 'easeInOut' }}
+        transition={{ duration: 1.5, delay: delay + 0.3, ease: 'easeIn', repeat: Infinity, repeatDelay: 2 }}
       />
-      <defs>
-        <linearGradient id="flowGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#ff6a00" />
-          <stop offset="100%" stopColor="#ff6a0022" />
-        </linearGradient>
-      </defs>
-    </svg>
+    </div>
   );
 }
 
@@ -293,7 +301,7 @@ function App() {
             <b>Main Orchestrator Agent</b>
             <small>Understands and distributes the task</small>
           </motion.div>
-          <FlowLine delay={0.3} />
+          <FlowLine delay={0.3} id="top" />
           <div className="arch-agents-grid">
             {agents.map((a, i) => (
               <motion.div className="arch-agent-card" key={a.name}
@@ -311,7 +319,7 @@ function App() {
               </motion.div>
             ))}
           </div>
-          <FlowLine delay={0.9} />
+          <FlowLine delay={0.9} id="bot" />
           <motion.div className="arch-output"
             initial={{ opacity: 0, scale: 0.7 }}
             whileInView={{ opacity: 1, scale: 1 }}
