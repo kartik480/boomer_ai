@@ -40,6 +40,16 @@ const philosophy = [
   { icon: TrendingUp, title: 'Improve continuously', desc: 'Learn from feedback and evaluations.' },
 ];
 
+function useIsMobile() {
+  const [mobile, setMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
+  useEffect(() => {
+    const check = () => setMobile(window.innerWidth < 768);
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
+  return mobile;
+}
+
 function Particles({ count = 30 }) {
   const particles = useRef(
     Array.from({ length: count }, () => ({
@@ -134,10 +144,11 @@ function App() {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [apiStatus, setApiStatus] = useState('connecting');
+  const isMobile = useIsMobile();
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll();
-  const heroY = useTransform(scrollYProgress, [0, 0.3], [0, -100]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.25], [1, 0]);
+  const heroY = useTransform(scrollYProgress, [0, 0.3], [0, isMobile ? 0 : -100]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.25], [1, isMobile ? 1 : 0]);
 
   useEffect(() => { fetch('http://localhost:4000/api/status').then(r => r.json()).then(() => setApiStatus('online')).catch(() => setApiStatus('offline')); }, []);
   const submit = async (e) => {
@@ -147,7 +158,7 @@ function App() {
   };
 
   return <div className="site-shell">
-    <Particles count={40} />
+    {!isMobile && <Particles count={25} />}
     <div className="bg-glow bg-glow-orange-top"/>
     <div className="bg-glow bg-glow-green-top"/>
     <div className="bg-glow bg-glow-green-mid"/>
@@ -172,9 +183,7 @@ function App() {
             <span className="pulse-dot"/> THE NEXT ERA OF AI WORK
           </motion.div>
           <h1>
-            <AnimatedText text="From intention" delay={0.4} />
-            <br/>
-            <AnimatedText text="to execution." className="gradient-text" delay={0.9} />
+            {isMobile ? <>From intention<br/><span className="gradient-text">to execution.</span></> : <><AnimatedText text="From intention" delay={0.4} /><br/><AnimatedText text="to execution." className="gradient-text" delay={0.9} /></>}
           </h1>
           <motion.p className="hero-sub" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4, duration: 0.7 }}>
             Meet Boomer — an AI agent that turns your goals into plans, takes action, and works through the details so you can focus on what matters.
@@ -186,29 +195,27 @@ function App() {
             <div className="avatar-stack"><span>B</span><span>✦</span><span>AI</span></div><span>Built for people with bigger goals.</span>
           </motion.div>
         </motion.div>
-        <motion.div className="hero-visual" style={{ y: heroY }}>
-          <PulseRing delay={0} size={350} />
-          <PulseRing delay={1} size={350} />
-          <PulseRing delay={2} size={350} />
-          <motion.div className="orbit orbit-one" animate={{ rotate: 360 }} transition={{ duration: 25, repeat: Infinity, ease: 'linear' }} />
-          <motion.div className="orbit orbit-two" animate={{ rotate: -360 }} transition={{ duration: 35, repeat: Infinity, ease: 'linear' }} />
-          <motion.div className="orbit orbit-three" animate={{ rotate: 360 }} transition={{ duration: 45, repeat: Infinity, ease: 'linear' }} />
-          <div className="orbit-dots">
+        <motion.div className="hero-visual" style={isMobile ? {} : { y: heroY }}>
+          {!isMobile && <><PulseRing delay={0} size={350} /><PulseRing delay={1} size={350} /><PulseRing delay={2} size={350} /></>}
+          <div className="orbit orbit-one" />
+          <div className="orbit orbit-two" />
+          <div className="orbit orbit-three" />
+          {!isMobile && <div className="orbit-dots">
             <motion.span className="orbit-dot" animate={{ rotate: 360 }} transition={{ duration: 8, repeat: Infinity, ease: 'linear' }} style={{ offsetPath: 'ellipse(185px 117px)', offsetRotate: '0deg' }} />
             <motion.span className="orbit-dot dot-green" animate={{ rotate: -360 }} transition={{ duration: 12, repeat: Infinity, ease: 'linear' }} style={{ offsetPath: 'ellipse(235px 150px)', offsetRotate: '0deg' }} />
             <motion.span className="orbit-dot dot-dim" animate={{ rotate: 360 }} transition={{ duration: 18, repeat: Infinity, ease: 'linear' }} style={{ offsetPath: 'ellipse(270px 175px)', offsetRotate: '0deg' }} />
-          </div>
-          <motion.div className="core-glow" animate={{ scale: [1, 1.15, 1], opacity: [0.6, 1, 0.6] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }} />
-          <motion.div className="core" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.5, duration: 0.8, type: 'spring' }}>
+          </div>}
+          <div className="core-glow" />
+          <motion.div className="core" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.3, duration: 0.6, type: 'spring' }}>
             <img src="/logo/logo.jpeg" alt="Boomer AI" className="core-icon"/><div className="core-label">BOOMER</div><div className="core-status"><span className="pulse-dot"/> Agent active</div>
           </motion.div>
           <motion.div className="float-card card-plan" initial={{ opacity: 0, x: -40, scale: 0.8 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ delay: 1.2, duration: 0.6, type: 'spring' }}>
             <div className="card-icon purple"><Layers3 size={16}/></div><div><b>Plan created</b><small>6 tasks · 3 tools</small></div><Check className="check-icon" size={16}/>
           </motion.div>
-          <motion.div className="float-card card-research" initial={{ opacity: 0, x: 40, scale: 0.8 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ delay: 1.5, duration: 0.6, type: 'spring' }} whileHover={{ scale: 1.05 }}>
+          <motion.div className="float-card card-research" initial={{ opacity: 0, x: 40, scale: 0.8 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ delay: 1.5, duration: 0.6, type: 'spring' }}>
             <div className="card-icon cyan"><Globe size={16}/></div><div><b>Researching web</b><small>Gathering sources...</small></div><div className="mini-spinner"/>
           </motion.div>
-          <motion.div className="float-card card-verify" initial={{ opacity: 0, y: 30, scale: 0.8 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 1.8, duration: 0.6, type: 'spring' }} whileHover={{ scale: 1.05 }}>
+          <motion.div className="float-card card-verify" initial={{ opacity: 0, y: 30, scale: 0.8 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 1.8, duration: 0.6, type: 'spring' }}>
             <div className="card-icon green"><ShieldCheck size={16}/></div><div><b>Quality check</b><small>Results verified</small></div><Check className="check-icon" size={16}/>
           </motion.div>
           <div className="visual-caption">INTELLIGENCE IN MOTION <span>● ● ●</span></div>
@@ -225,15 +232,14 @@ function App() {
         </motion.div>
         <div className="feature-grid">{features.map((f, i) => (
           <motion.article className="feature-card" key={f.title}
-            initial={{ opacity: 0, y: 40, scale: 0.95 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-30px' }}
-            transition={{ delay: i * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -6, borderColor: '#ff6a0066', boxShadow: '0 15px 40px rgba(255,106,0,0.12)' }}
+            transition={{ delay: i * 0.06, duration: 0.4 }}
           >
-            <motion.div className="feature-icon" whileHover={{ rotate: [0, -10, 10, 0] }} transition={{ duration: 0.4 }}>
+            <div className="feature-icon">
               <f.icon size={21}/>
-            </motion.div>
+            </div>
             <div className="feature-number">0{i + 1}</div>
             <h3>{f.title}</h3>
             <p>{f.text}</p>
@@ -268,8 +274,7 @@ function App() {
       </section>
 
       <section className="section-container architecture-section" id="architecture">
-        <GlowOrb color="#ff6a00" size={400} x="20%" y="30%" delay={0} />
-        <GlowOrb color="#22c55e" size={300} x="75%" y="60%" delay={2} />
+        {!isMobile && <><GlowOrb color="#ff6a00" size={400} x="20%" y="30%" delay={0} /><GlowOrb color="#22c55e" size={300} x="75%" y="60%" delay={2} /></>}
         <motion.div className="section-heading centered" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
           <div className="eyebrow">UNDER THE HOOD</div>
           <h2>Agent<br/><span className="gradient-text">Architecture.</span></h2>
